@@ -1,0 +1,24 @@
+_format_version: "3.0"
+services:
+- name: demo-service
+  url: http://hello-api:3000
+  routes:
+  - name: hello-v1
+    paths:
+      - /api
+    strip_path: true
+
+plugins:
+  - name: rate-limiting
+    config:
+      second: 5
+      policy: local
+
+  - name: file-log
+    config:
+      path: /dev/stdout
+
+consumers:
+  - username: user-consumer
+    keyauth_credentials:
+    - key: hello_world
